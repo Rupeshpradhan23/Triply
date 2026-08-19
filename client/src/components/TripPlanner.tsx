@@ -95,25 +95,22 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
       className={`relative bg-white/95 backdrop-blur-xl border border-sand-200/90 rounded-2xl md:rounded-3xl p-5 md:p-7 shadow-elevated ${className}`}
       id="trip-planner-card"
     >
-      {/* Decorative top accent badge */}
-      <div className="flex items-center justify-between pb-4 mb-5 border-b border-sand-100">
-        <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Interactive Trip Planner
-          </span>
+      <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-sand-100">
+        <div>
+          <h2 className="text-xl font-display font-bold text-slate-900">Plan your trip</h2>
+          <p className="text-xs text-slate-500 mt-1">Tell us a few details and we will build a day-by-day plan.</p>
         </div>
-        <span className="text-xs text-emerald-700 font-medium bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
-          AI Powered · Real-time
+        <span className="shrink-0 text-xs text-emerald-700 font-medium bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+          Free preview
         </span>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Destination Field */}
         <div>
-          <label htmlFor="destination-input" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-            <span>Destination</span>
-            <span className="text-[11px] font-normal text-slate-400">Popular: Bali, Kyoto, Dubai</span>
+          <label htmlFor="destination-input" className="block text-sm font-bold text-slate-700 mb-1.5 flex items-center justify-between gap-3">
+            <span>Where are you going?</span>
+            <span className="text-[11px] font-normal text-slate-400 text-right">Try Bali, Kyoto, or Dubai</span>
           </label>
           <div className="relative group">
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-600">
@@ -131,8 +128,7 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
             />
           </div>
 
-          {/* Quick pills */}
-          <div className="flex flex-wrap gap-1.5 mt-2">
+          <div className="flex flex-wrap gap-1.5 mt-2" aria-label="Popular destinations">
             {SUGGESTIONS.slice(0, 4).map((s) => (
               <button
                 key={s}
@@ -155,9 +151,9 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
           {/* Duration */}
           <div className="bg-sand-50/70 border border-sand-200/80 rounded-xl p-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-emerald-600" />
-                Duration
+                How long?
               </span>
               <span className="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                 {duration} {duration === 1 ? 'Day' : 'Days'}
@@ -199,7 +195,7 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 text-emerald-600" />
-                Travelers
+                Who is going?
               </span>
               <span className="text-xs font-extrabold text-slate-800 bg-white px-2 py-0.5 rounded-md border border-sand-200">
                 {travelers} {travelers === 1 ? 'Traveler' : 'Travelers'}
@@ -236,7 +232,7 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex flex-col sm:flex-row items-stretch gap-2 mb-2">
             <div className="relative flex-1">
               <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-sm font-semibold">
                 ₹
@@ -252,7 +248,7 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
                 className="w-full pl-7 pr-3 py-2 bg-sand-50/70 border border-sand-200 rounded-xl text-sm font-semibold text-slate-900 focus:bg-white focus:border-emerald-500 outline-none"
               />
             </div>
-            <div className="flex gap-1">
+            <div className="grid grid-cols-4 gap-1 sm:flex">
               {BUDGET_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
@@ -273,9 +269,10 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
 
         {/* Travel Style Selector */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-            Travel Style & Interests (Select multiple)
+          <label className="block text-sm font-bold text-slate-700 mb-1">
+            What do you enjoy?
           </label>
+          <p className="text-xs text-slate-500 mb-2">Choose all that sound like you.</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {STYLE_OPTIONS.map((style) => {
               const isSelected = selectedStyles.includes(style.id);
@@ -316,10 +313,10 @@ export const TripPlanner: React.FC<TripPlannerProps> = ({
           >
             <div className="absolute inset-0 w-1/2 h-full bg-white/10 skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000" />
             <Sparkles className="w-5 h-5 text-emerald-400 group-hover:text-white transition-colors animate-pulse" />
-            <span>✨ Create my itinerary</span>
+            <span>Build my itinerary</span>
           </button>
           <div className="flex items-center justify-center gap-4 mt-2.5 text-[11px] text-slate-400">
-            <span>⚡ Instant 4-step generation</span>
+            <span>Ready in seconds</span>
             <span>•</span>
             <span>📍 Dynamic route mapping</span>
             <span>•</span>
