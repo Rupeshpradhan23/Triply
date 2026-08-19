@@ -48,9 +48,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartPlanning }) => {
                 <span className="font-display font-bold text-2xl tracking-tight text-slate-900">
                   Triply
                 </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100/80 text-emerald-800 border border-emerald-200">
-                  AI
-                </span>
               </div>
             </div>
           </a>

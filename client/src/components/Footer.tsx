@@ -16,9 +16,6 @@ export const Footer: React.FC = () => {
                 <span className="font-display font-bold text-2xl tracking-tight text-slate-900">
                   Triply
                 </span>
-                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full">
-                  AI
-                </span>
               </div>
             </div>
             <p className="text-sm text-slate-500 leading-relaxed">
